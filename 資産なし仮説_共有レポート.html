@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資産なしはROASをどこまで下げるか｜GH-META 流入経路分析 2026-07</title>
+<style>
+:root { --fg:#1b1b1f; --mut:#5f6470; --line:#e2e4e9; --acc:#b45309; --bg:#fff; --zebra:#fafbfc; }
+* { box-sizing:border-box; }
+body { margin:0; padding:48px 32px 96px; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  font-size:14px; line-height:1.75; }
+main { max-width:1040px; margin:0 auto; }
+h1 { font-size:26px; line-height:1.4; margin:0 0 20px; letter-spacing:-.01em; }
+h2 { font-size:18px; margin:44px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+h3 { font-size:15px; margin:28px 0 8px; color:var(--fg); }
+p { margin:10px 0; }
+ul { margin:10px 0; padding-left:20px; }
+li { margin:5px 0; }
+strong { font-weight:650; }
+table { width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:13px;
+  font-variant-numeric:tabular-nums; }
+th { background:#f4f5f7; font-weight:600; font-size:12px; color:var(--mut);
+  padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap; }
+td { padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+tbody tr:nth-child(even) { background:var(--zebra); }
+tbody tr.tot { background:#f4f5f7; }
+tbody tr.tot td { font-weight:600; }
+hr { border:0; border-top:1px solid var(--line); margin:32px 0 16px; }
+.lead { background:#fdf6ec; border-left:3px solid var(--acc); padding:16px 20px; margin:0 0 24px; }
+.lead p:first-child { margin-top:0; } .lead p:last-child { margin-bottom:0; }
+.lead ul { margin:8px 0 0; }
+.meta { color:var(--mut); font-size:12px; }
+footer { color:var(--mut); font-size:12px; margin-top:40px; }
+@media print { body { padding:0; font-size:11px; } h2 { page-break-after:avoid; }
+  table { page-break-inside:avoid; } }
+</style></head><body><main>
+<h1>資産なし（金融資産10万円以下）はROASをどこまで下げるか</h1>
+<div class="lead"><p><strong>結論：資産なし比率を30%に抑える運用は費用対効果が小さい。判断はCPA（許容CPA）で行うのが正しい。</strong></p>
+<ul><li>資産なし比率を 50% → 30% まで絞っても、経路のリスト単価は さくら +7.1% / すず +9.1% / じゅん +13.9% しか改善しない</li><li>許容CPA（報酬率15%ライン）に翻訳すると +¥70〜¥140 の余裕にすぎない</li><li>一方CPAは経路間で四分位だけでも ¥1,501 → ¥928 と1.6倍開き、この改善だけでROASが +62% 動く。資産構成のレバーの4〜9倍</li></ul>
+</div><h3>対象データ</h3>
+<ul><li>gh-sns-marketing 統合シート さくら／じゅん／すず／れお 2026-05〜07（2026-07-29取得）：流入経路106本・リスト24,409件・商談1,269件・成約195件</li><li>バズ商談データ（kintone）明細のうち直近3ヶ月（2026-04以降の商談）1,210件の契約金額実額。資産帯別の商談単価にはこれを使う</li><li>報酬率早見表（CPA × グロスROAS → 報酬率）</li><li><strong>金額はすべてネット（返金・解約控除後）表記。</strong>有効率は明細の『有効契約』フラグから実測（さくら76.5%／すず91.3%／じゅん79.9%）。報酬率の判定のみバズ社の精算ロジックに合わせグロスROASで行う</li><li><strong>リスト単価の水準は統合シートの実測（2026-05〜07の売上÷リスト）にアンカーしている。</strong>資産帯別の内訳はkintone明細から出すしかないが、明細をそのまま積むと水準が高く出るため、実測に合わせる係数を掛けている。補正の詳細は「8. 期間の切り方とリスト単価の検算」を参照</li><li><strong>直近の相場感を反映するため、古いコホートは使っていない。</strong>2026-03以前の商談（成約率27%台の好調期）を混ぜると資産帯別の商談単価が実勢より高くなるため、明細は2026-04以降に限定。有効率だけは解約の反映に時間がかかるので全期間で算出している</li></ul>
+<h2>1. 資産なし1件がラインに入るごとに見込める売上（リスト単価・ネット）</h2>
+<table><thead><tr><th style="text-align:left">媒体</th><th style="text-align:right">資産なし1件</th><th style="text-align:right">資産あり1件</th><th style="text-align:right">比</th><th style="text-align:right">媒体平均</th><th style="text-align:left">資産なしの95%信頼区間</th></tr></thead><tbody>
+<tr><td style="text-align:left">さくら</td><td style="text-align:right"><strong>¥2,036</strong></td><td style="text-align:right">¥2,889</td><td style="text-align:right">70%</td><td style="text-align:right">¥2,562</td><td style="text-align:left">¥1,257〜¥2,901</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:right"><strong>¥2,695</strong></td><td style="text-align:right">¥4,538</td><td style="text-align:right">59%</td><td style="text-align:right">¥3,627</td><td style="text-align:left">¥1,481〜¥4,019</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:right"><strong>¥2,310</strong></td><td style="text-align:right">¥4,740</td><td style="text-align:right">49%</td><td style="text-align:right">¥3,849</td><td style="text-align:left">¥1,478〜¥3,206</td></tr>
+</tbody></table>
+<p>リスト単価 ＝ 商談化率（リスト→商談・統合シート実測） × 商談単価（kintone明細の契約金額） × 実測アンカー係数 × 有効率。媒体平均のグロスは統合シートの実測（05〜07の売上÷リスト：さくら ¥3,349 / すず ¥3,972 / じゅん ¥4,816）に一致させてある。ネットは明細の『有効契約』フラグで割り引いているので、シートの Net売上（返金実績ベース）よりやや厳しめに出る。</p>
+<p>さくらは資産なしでも資産ありの70%の価値がある（低資産の若年が決済まで行く媒体特性）。じゅんは49%で最も低資産に弱い。</p>
+<h2>2. 仮説ごとの判定</h2>
+<table><thead><tr><th style="text-align:left">立てた仮説</th><th style="text-align:left">判定</th><th style="text-align:left">実測値</th><th style="text-align:left">根拠</th></tr></thead><tbody>
+<tr><td style="text-align:left">資産なしは商談化率が高い</td><td style="text-align:left">正しい</td><td style="text-align:left">資産あり比 1.30〜1.43倍</td><td style="text-align:left">商談化率：さくら 4.72% vs 3.29% / すず 6.17% vs 4.40% / じゅん 6.66% vs 5.11%</td></tr>
+<tr><td style="text-align:left">P2など前段の進みもいい</td><td style="text-align:left">正しい</td><td style="text-align:left">P1率 +1.4pt・P2率 +2.8pt（資産なし+10ptあたり）</td><td style="text-align:left">占有率も P1 38.9% → P2 43.0% → 商談 45.9% と単調に増える</td></tr>
+<tr><td style="text-align:left">資産なしは成約率が圧倒的に低い</td><td style="text-align:left">正しい</td><td style="text-align:left">成約率 10.6〜16.5%（媒体平均 20.0〜24.0%）</td><td style="text-align:left">成約占有率は商談45.9%に対し26.6%まで落ちる</td></tr>
+<tr><td style="text-align:left">資産なしは着座しやすい</td><td style="text-align:left"><strong>逆</strong></td><td style="text-align:left">着座率 -6.2pt（資産なし+10ptあたり、r=-0.37）</td><td style="text-align:left">日程は入るが実施に来ない。商談枠は潰れるので「商談実施のコストはゼロ」は成立しない</td></tr>
+<tr><td style="text-align:left">商談単価は10%くらいしか下がらない</td><td style="text-align:left">ほぼ正しい</td><td style="text-align:left">資産なし+10ptで商談単価 -5〜-8%</td><td style="text-align:left">リスト単価ベースでは -2〜-6%（商談化率の増加が相殺するのでさらに小さい）</td></tr>
+<tr><td style="text-align:left">資産なし50%でも見込みの減りは25%程度</td><td style="text-align:left">ほぼ的中</td><td style="text-align:left">全員資産ありとの差は さくら -15% / すず -20% / じゅん -26%</td><td style="text-align:left">50:50構成 vs 全員資産あり</td></tr>
+<tr><td style="text-align:left">CPAだけ見ていれば足りる</td><td style="text-align:left">ほぼ正しいが穴あり</td><td style="text-align:left">レバー差は約4〜9倍、ただしCPAとリスト単価の相関 +0.39</td><td style="text-align:left">安いCPAの経路は安いリストでもある。CPAは主軸で正しいが単独では経路の順位を誤る</td></tr>
+</tbody></table>
+<h2>3. 資産なしはファネルを進み、成約で落ちる</h2>
+<p>各段階での資産構成（占有率）：</p>
+<table><thead><tr><th style="text-align:left">段階</th><th style="text-align:right">n</th><th style="text-align:right">10万以下</th><th style="text-align:right">10〜30万</th><th style="text-align:right">30〜50万</th><th style="text-align:right">50〜100万</th><th style="text-align:right">100〜300万</th><th style="text-align:right">300万以上</th></tr></thead><tbody>
+<tr><td style="text-align:left">P1 流入</td><td style="text-align:right">20,015</td><td style="text-align:right">38.9%</td><td style="text-align:right">16.9%</td><td style="text-align:right">10.2%</td><td style="text-align:right">9.0%</td><td style="text-align:right">10.9%</td><td style="text-align:right">14.1%</td></tr>
+<tr><td style="text-align:left">P2 日程調整</td><td style="text-align:right">7,808</td><td style="text-align:right">43.0%</td><td style="text-align:right">18.6%</td><td style="text-align:right">9.4%</td><td style="text-align:right">8.3%</td><td style="text-align:right">9.6%</td><td style="text-align:right">11.1%</td></tr>
+<tr><td style="text-align:left">商談</td><td style="text-align:right">1,243</td><td style="text-align:right">45.9%</td><td style="text-align:right">17.5%</td><td style="text-align:right">8.8%</td><td style="text-align:right">6.8%</td><td style="text-align:right">9.1%</td><td style="text-align:right">11.7%</td></tr>
+<tr><td style="text-align:left">成約</td><td style="text-align:right">192</td><td style="text-align:right">26.6%</td><td style="text-align:right">19.8%</td><td style="text-align:right">12.5%</td><td style="text-align:right">14.6%</td><td style="text-align:right">13.5%</td><td style="text-align:right">13.0%</td></tr>
+</tbody></table>
+<p>資産10万以下は流入38.9%→商談45.9%まで増え、成約では26.6%に落ちる。「数は増えるが売上にはならない」形がそのまま出ている。</p>
+<p>資産なし比率が高い経路で、ファネルのどこが動くか（流入経路43本・媒体×月の固定効果あり・リスト数で加重）：</p>
+<table><thead><tr><th style="text-align:left">ファネル指標</th><th style="text-align:right">平均</th><th style="text-align:right">相関 r</th><th style="text-align:right">資産なし+10ptあたり</th><th style="text-align:left">読み方</th></tr></thead><tbody>
+<tr><td style="text-align:left">特典読了率</td><td style="text-align:right">79.3%</td><td style="text-align:right">-0.04</td><td style="text-align:right">-0.3pt</td><td style="text-align:left">変わらない</td></tr>
+<tr><td style="text-align:left">P1率（読了→P1）</td><td style="text-align:right">42.2%</td><td style="text-align:right">+0.19</td><td style="text-align:right">+1.4pt</td><td style="text-align:left">進みやすい</td></tr>
+<tr><td style="text-align:left">P2率（日程調整LINE）</td><td style="text-align:right">29.1%</td><td style="text-align:right">+0.32</td><td style="text-align:right">+2.8pt</td><td style="text-align:left">進みやすい</td></tr>
+<tr><td style="text-align:left">着座率（日程確定→実施）</td><td style="text-align:right">55.5%</td><td style="text-align:right">-0.37</td><td style="text-align:right">-6.2pt</td><td style="text-align:left">座らない</td></tr>
+<tr><td style="text-align:left">商談率（対リスト）</td><td style="text-align:right">5.2%</td><td style="text-align:right">-0.23</td><td style="text-align:right">-0.6pt</td><td style="text-align:left">差し引きゼロ</td></tr>
+</tbody></table>
+<h2>4. レバーの大きさ比較：資産構成 vs CPA</h2>
+<table><thead><tr><th style="text-align:left">レバー</th><th style="text-align:right">ROASの改善率</th></tr></thead><tbody>
+<tr><td style="text-align:left">資産なし 50%→30%（さくら）</td><td style="text-align:right">+7.1%</td></tr>
+<tr><td style="text-align:left">資産なし 50%→30%（すず）</td><td style="text-align:right">+9.1%</td></tr>
+<tr><td style="text-align:left">資産なし 50%→30%（じゅん）</td><td style="text-align:right">+13.9%</td></tr>
+<tr><td style="text-align:left">CPA 75%点→25%点（¥1,501→¥928）</td><td style="text-align:right"><strong>+62%</strong></td></tr>
+<tr><td style="text-align:left">CPA 中央→最良経路（¥1,161→¥571）</td><td style="text-align:right"><strong>+103%</strong></td></tr>
+</tbody></table>
+<p>資産なし比率の実測レンジ自体が狭い（四分位 35%〜45%、全経路で27%〜59%）のに対し、CPAは経路全体で ¥571〜¥3,512 まで開く。</p>
+<h2>5. 許容CPA：資産なし比率別（報酬率15%ライン）</h2>
+<table><thead><tr><th style="text-align:left">媒体</th><th style="text-align:right">資産なし比率</th><th style="text-align:right">リスト単価（ネット）</th><th style="text-align:right">許容CPA 報酬率15%</th><th style="text-align:right">同 12%</th><th style="text-align:right">実CPA中央</th></tr></thead><tbody>
+<tr><td style="text-align:left">さくら</td><td style="text-align:right">30%</td><td style="text-align:right">¥2,650</td><td style="text-align:right"><strong>¥1,440</strong></td><td style="text-align:right">¥1,690</td><td style="text-align:right">¥1,331</td></tr>
+<tr><td style="text-align:left">さくら</td><td style="text-align:right">40%</td><td style="text-align:right">¥2,562</td><td style="text-align:right"><strong>¥1,410</strong></td><td style="text-align:right">¥1,640</td><td style="text-align:right">¥1,331</td></tr>
+<tr><td style="text-align:left">さくら</td><td style="text-align:right">50%</td><td style="text-align:right">¥2,475</td><td style="text-align:right"><strong>¥1,370</strong></td><td style="text-align:right">¥1,590</td><td style="text-align:right">¥1,331</td></tr>
+<tr><td style="text-align:left">さくら</td><td style="text-align:right">60%</td><td style="text-align:right">¥2,387</td><td style="text-align:right"><strong>¥1,330</strong></td><td style="text-align:right">¥1,550</td><td style="text-align:right">¥1,331</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:right">30%</td><td style="text-align:right">¥3,799</td><td style="text-align:right"><strong>¥1,660</strong></td><td style="text-align:right">¥1,950</td><td style="text-align:right">¥1,400</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:right">40%</td><td style="text-align:right">¥3,641</td><td style="text-align:right"><strong>¥1,610</strong></td><td style="text-align:right">¥1,890</td><td style="text-align:right">¥1,400</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:right">50%</td><td style="text-align:right">¥3,483</td><td style="text-align:right"><strong>¥1,560</strong></td><td style="text-align:right">¥1,820</td><td style="text-align:right">¥1,400</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:right">60%</td><td style="text-align:right">¥3,326</td><td style="text-align:right"><strong>¥1,500</strong></td><td style="text-align:right">¥1,760</td><td style="text-align:right">¥1,400</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:right">30%</td><td style="text-align:right">¥4,029</td><td style="text-align:right"><strong>¥1,870</strong></td><td style="text-align:right">¥2,260</td><td style="text-align:right">¥1,078</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:right">40%</td><td style="text-align:right">¥3,784</td><td style="text-align:right"><strong>¥1,800</strong></td><td style="text-align:right">¥2,150</td><td style="text-align:right">¥1,078</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:right">50%</td><td style="text-align:right">¥3,538</td><td style="text-align:right"><strong>¥1,730</strong></td><td style="text-align:right">¥2,050</td><td style="text-align:right">¥1,078</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:right">60%</td><td style="text-align:right">¥3,292</td><td style="text-align:right"><strong>¥1,650</strong></td><td style="text-align:right">¥1,940</td><td style="text-align:right">¥1,078</td></tr>
+</tbody></table>
+<p>期待グロスROAS ＝ リスト単価(グロス) ÷ リスト獲得単価。CV数とリスト数はほぼ一致するので（中央 リスト÷CV＝1.06）リスト獲得単価はCPAとして扱える。報酬率は早見表の交点を線形補間して確定。表のリスト単価はネット表示だが、報酬率はバズ社の精算ロジック上グロス基準なので、許容CPAの算出だけはグロスで行っている。</p>
+<p>資産なし50%を30%に抑えても許容CPAは さくら ¥1,370→¥1,440 / すず ¥1,560→¥1,660 / じゅん ¥1,730→¥1,870 しか動かない。動かすべきはCPAの側。</p>
+<p>ただし許容CPAまでの余裕は媒体差が大きい（資産なし40%時の許容CPA ÷ 実CPA中央）：さくら +6% / すず +15% / じゅん +67%。さくらは+6%しかなく、いまのCPAで報酬率15%ぎりぎり。じゅんは実CPAが¥1,078と安いぶん余裕が大きく、ここが全体の収益を支えている。この差は資産構成では説明できない（資産なし比率を動かしても許容CPAは¥70〜¥140しか動かない）ので、さくらについてはCPAを下げる以外に打ち手がない。</p>
+<h2>6. 「CPAだけ見ればいい」の穴：安いリストは安く売れる</h2>
+<p>以下のばらつきの分解は、返金控除前のグロス売上ベース（経路32本・商談5件以上）。</p>
+<ul><li>ROASのばらつきの説明力：リスト単価側 71% ／ CPA側 29%（測定ノイズを除いた実力差ベース）</li><li>リスト単価のばらつき Var(log)=0.554 のうち 51% は偶然のブレ。1商談あたり契約金額の変動係数（さくら2.06／すず1.89／じゅん2.18）と経路平均商談数32.7件から計算される値</li><li>CPA と リスト単価 の相関（log）= +0.39（分母を共有しない組み合わせで算出）。高いCPAを払っている経路は実際に高く売れるリストを取っている</li></ul>
+<p>→ 正しい運用は「CPAが安い経路を選ぶ」ではなく、<strong>資産構成から許容CPAを出し、その経路の実CPAが許容CPAを超えていないかで判定する</strong>。資産なし比率はキャップとして使うのではなく、許容CPAを決める入力として使う。</p>
+<h2>7. 媒体別 資産帯テーブル</h2>
+<h3>さくら（リスト4,717件 / 商談182件 / 明細商談287件 / 有効率77%）</h3>
+<table><thead><tr><th style="text-align:left">資産帯</th><th style="text-align:right">P1構成</th><th style="text-align:right">推定リスト</th><th style="text-align:right">商談</th><th style="text-align:right">商談化率</th><th style="text-align:right">成約率</th><th style="text-align:right">商談単価（グロス）</th><th style="text-align:right">リスト単価（ネット）</th><th style="text-align:right">対平均</th></tr></thead><tbody>
+<tr><td style="text-align:left">10万以下</td><td style="text-align:right">40.0%</td><td style="text-align:right">1,888</td><td style="text-align:right">89</td><td style="text-align:right">4.72%</td><td style="text-align:right">16.5%</td><td style="text-align:right">¥76,216</td><td style="text-align:right"><strong>¥2,036</strong></td><td style="text-align:right">79%</td></tr>
+<tr><td style="text-align:left">10〜30万</td><td style="text-align:right">16.1%</td><td style="text-align:right">758</td><td style="text-align:right">37</td><td style="text-align:right">4.88%</td><td style="text-align:right">21.4%</td><td style="text-align:right">¥99,857</td><td style="text-align:right"><strong>¥2,761</strong></td><td style="text-align:right">108%</td></tr>
+<tr><td style="text-align:left">30〜50万</td><td style="text-align:right">9.2%</td><td style="text-align:right">432</td><td style="text-align:right">16</td><td style="text-align:right">3.70%</td><td style="text-align:right">36.8%</td><td style="text-align:right">¥184,526</td><td style="text-align:right"><strong>¥3,868</strong></td><td style="text-align:right">151%</td></tr>
+<tr><td style="text-align:left">50〜100万</td><td style="text-align:right">8.9%</td><td style="text-align:right">421</td><td style="text-align:right">7</td><td style="text-align:right">1.66%</td><td style="text-align:right">23.5%</td><td style="text-align:right">¥138,706</td><td style="text-align:right"><strong>¥1,306</strong></td><td style="text-align:right">51%</td></tr>
+<tr><td style="text-align:left">100〜300万</td><td style="text-align:right">11.9%</td><td style="text-align:right">562</td><td style="text-align:right">17</td><td style="text-align:right">3.03%</td><td style="text-align:right">36.0%</td><td style="text-align:right">¥229,360</td><td style="text-align:right"><strong>¥3,933</strong></td><td style="text-align:right">153%</td></tr>
+<tr><td style="text-align:left">300万以上</td><td style="text-align:right">13.9%</td><td style="text-align:right">656</td><td style="text-align:right">16</td><td style="text-align:right">2.44%</td><td style="text-align:right">32.1%</td><td style="text-align:right">¥189,357</td><td style="text-align:right"><strong>¥2,617</strong></td><td style="text-align:right">102%</td></tr>
+<tr class="tot"><td style="text-align:left"><strong>全体</strong></td><td style="text-align:right">100.0%</td><td style="text-align:right">4,717</td><td style="text-align:right">182</td><td style="text-align:right">3.86%</td><td style="text-align:right">22.3%</td><td style="text-align:right">¥115,282</td><td style="text-align:right"><strong>¥2,562</strong></td><td style="text-align:right">100%</td></tr>
+</tbody></table>
+<h3>すず（リスト5,271件 / 商談270件 / 明細商談288件 / 有効率91%）</h3>
+<table><thead><tr><th style="text-align:left">資産帯</th><th style="text-align:right">P1構成</th><th style="text-align:right">推定リスト</th><th style="text-align:right">商談</th><th style="text-align:right">商談化率</th><th style="text-align:right">成約率</th><th style="text-align:right">商談単価（グロス）</th><th style="text-align:right">リスト単価（ネット）</th><th style="text-align:right">対平均</th></tr></thead><tbody>
+<tr><td style="text-align:left">10万以下</td><td style="text-align:right">40.9%</td><td style="text-align:right">2,155</td><td style="text-align:right">133</td><td style="text-align:right">6.17%</td><td style="text-align:right">14.2%</td><td style="text-align:right">¥75,983</td><td style="text-align:right"><strong>¥2,695</strong></td><td style="text-align:right">74%</td></tr>
+<tr><td style="text-align:left">10〜30万</td><td style="text-align:right">18.5%</td><td style="text-align:right">974</td><td style="text-align:right">48</td><td style="text-align:right">4.93%</td><td style="text-align:right">23.4%</td><td style="text-align:right">¥115,064</td><td style="text-align:right"><strong>¥3,258</strong></td><td style="text-align:right">90%</td></tr>
+<tr><td style="text-align:left">30〜50万</td><td style="text-align:right">10.9%</td><td style="text-align:right">574</td><td style="text-align:right">19</td><td style="text-align:right">3.31%</td><td style="text-align:right">32.1%</td><td style="text-align:right">¥170,071</td><td style="text-align:right"><strong>¥3,237</strong></td><td style="text-align:right">89%</td></tr>
+<tr><td style="text-align:left">50〜100万</td><td style="text-align:right">8.2%</td><td style="text-align:right">430</td><td style="text-align:right">14</td><td style="text-align:right">3.26%</td><td style="text-align:right">54.2%</td><td style="text-align:right">¥359,167</td><td style="text-align:right"><strong>¥6,721</strong></td><td style="text-align:right">185%</td></tr>
+<tr><td style="text-align:left">100〜300万</td><td style="text-align:right">9.3%</td><td style="text-align:right">491</td><td style="text-align:right">22</td><td style="text-align:right">4.48%</td><td style="text-align:right">23.3%</td><td style="text-align:right">¥139,000</td><td style="text-align:right"><strong>¥3,579</strong></td><td style="text-align:right">99%</td></tr>
+<tr><td style="text-align:left">300万以上</td><td style="text-align:right">12.3%</td><td style="text-align:right">647</td><td style="text-align:right">34</td><td style="text-align:right">5.25%</td><td style="text-align:right">33.3%</td><td style="text-align:right">¥185,939</td><td style="text-align:right"><strong>¥5,615</strong></td><td style="text-align:right">155%</td></tr>
+<tr class="tot"><td style="text-align:left"><strong>全体</strong></td><td style="text-align:right">100.0%</td><td style="text-align:right">5,271</td><td style="text-align:right">270</td><td style="text-align:right">5.12%</td><td style="text-align:right">24.0%</td><td style="text-align:right">¥133,660</td><td style="text-align:right"><strong>¥3,627</strong></td><td style="text-align:right">100%</td></tr>
+</tbody></table>
+<h3>じゅん（リスト13,632件 / 商談776件 / 明細商談635件 / 有効率80%）</h3>
+<table><thead><tr><th style="text-align:left">資産帯</th><th style="text-align:right">P1構成</th><th style="text-align:right">推定リスト</th><th style="text-align:right">商談</th><th style="text-align:right">商談化率</th><th style="text-align:right">成約率</th><th style="text-align:right">商談単価（グロス）</th><th style="text-align:right">リスト単価（ネット）</th><th style="text-align:right">対平均</th></tr></thead><tbody>
+<tr><td style="text-align:left">10万以下</td><td style="text-align:right">37.3%</td><td style="text-align:right">5,088</td><td style="text-align:right">339</td><td style="text-align:right">6.66%</td><td style="text-align:right">10.6%</td><td style="text-align:right">¥55,053</td><td style="text-align:right"><strong>¥2,310</strong></td><td style="text-align:right">60%</td></tr>
+<tr><td style="text-align:left">10〜30万</td><td style="text-align:right">16.3%</td><td style="text-align:right">2,228</td><td style="text-align:right">132</td><td style="text-align:right">5.93%</td><td style="text-align:right">24.5%</td><td style="text-align:right">¥122,667</td><td style="text-align:right"><strong>¥4,578</strong></td><td style="text-align:right">119%</td></tr>
+<tr><td style="text-align:left">30〜50万</td><td style="text-align:right">10.4%</td><td style="text-align:right">1,422</td><td style="text-align:right">73</td><td style="text-align:right">5.13%</td><td style="text-align:right">39.6%</td><td style="text-align:right">¥223,660</td><td style="text-align:right"><strong>¥7,230</strong></td><td style="text-align:right">188%</td></tr>
+<tr><td style="text-align:left">50〜100万</td><td style="text-align:right">9.4%</td><td style="text-align:right">1,286</td><td style="text-align:right">62</td><td style="text-align:right">4.82%</td><td style="text-align:right">32.1%</td><td style="text-align:right">¥162,849</td><td style="text-align:right"><strong>¥4,943</strong></td><td style="text-align:right">128%</td></tr>
+<tr><td style="text-align:left">100〜300万</td><td style="text-align:right">11.2%</td><td style="text-align:right">1,526</td><td style="text-align:right">74</td><td style="text-align:right">4.85%</td><td style="text-align:right">28.8%</td><td style="text-align:right">¥151,242</td><td style="text-align:right"><strong>¥4,617</strong></td><td style="text-align:right">120%</td></tr>
+<tr><td style="text-align:left">300万以上</td><td style="text-align:right">15.3%</td><td style="text-align:right">2,082</td><td style="text-align:right">96</td><td style="text-align:right">4.61%</td><td style="text-align:right">17.9%</td><td style="text-align:right">¥113,115</td><td style="text-align:right"><strong>¥3,285</strong></td><td style="text-align:right">85%</td></tr>
+<tr class="tot"><td style="text-align:left"><strong>全体</strong></td><td style="text-align:right">100.0%</td><td style="text-align:right">13,632</td><td style="text-align:right">776</td><td style="text-align:right">5.69%</td><td style="text-align:right">20.0%</td><td style="text-align:right">¥107,291</td><td style="text-align:right"><strong>¥3,849</strong></td><td style="text-align:right">100%</td></tr>
+</tbody></table>
+<h2>8. 期間の切り方とリスト単価の検算</h2>
+<p>資産帯別のリスト単価は「商談化率 × 商談単価」で組み立てるしかないが、この2つは別のデータから来る。直近の相場感を出すため、どちらも古いコホートを落としている。</p>
+<table><thead><tr><th style="text-align:left">係数</th><th style="text-align:left">出どころ</th><th style="text-align:left">採用した期間</th><th style="text-align:left">実測値</th></tr></thead><tbody>
+<tr><td style="text-align:left">商談化率（リスト→商談）</td><td style="text-align:left">gh-sns-marketing 統合シート</td><td style="text-align:left">2026-05〜07 流入</td><td style="text-align:left">さくら 3.67% / すず 5.10% / じゅん 5.82%</td></tr>
+<tr><td style="text-align:left">資産構成・CPA・ファネル</td><td style="text-align:left">gh-sns-marketing 統合シート</td><td style="text-align:left">2026-05〜07 流入</td><td style="text-align:left">資産なし比率 さくら 40.0% / すず 40.9% / じゅん 37.3%</td></tr>
+<tr><td style="text-align:left">商談単価（成約率×成約単価）</td><td style="text-align:left">kintone 商談明細</td><td style="text-align:left">2026-04以降 の商談</td><td style="text-align:left">成約率 さくら 22.3% / すず 24.0% / じゅん 20.0%</td></tr>
+<tr><td style="text-align:left">有効率</td><td style="text-align:left">kintone 商談明細</td><td style="text-align:left">全期間</td><td style="text-align:left">さくら 76.5% / すず 91.3% / じゅん 79.9%</td></tr>
+</tbody></table>
+<p><strong>なぜ明細だけ2026-04以降なのか。</strong> 2026-05以降まで絞ると、じゅんは514件残るがさくら103件・すず109件まで落ち、資産帯あたり n=6〜13 になって商談単価が暴れる（例：さくらの50〜100万帯は n=6 で ¥91,667、直近3ヶ月なら n=40 で ¥228,150）。成約率は04以降と05以降でほぼ同じ（さくら 22.3% / 22.3%、じゅん 20.0% / 20.0%）なので、04まで含めても相場感は変わらない。</p>
+<p><strong>なぜ有効率だけ全期間なのか。</strong> 解約は契約から数ヶ月遅れて出るため、直近だけで見るとさくらの有効率が92.8%（成約23件・解約2件）と過大に出る。全期間なら76.5%（成約146件・解約30件）。</p>
+<p>古いコホートを落とした効果は大きい。2026-03以前を含めた場合との比較：</p>
+<table><thead><tr><th style="text-align:left">媒体</th><th style="text-align:left">明細の成約率</th><th style="text-align:left">商談単価</th></tr></thead><tbody>
+<tr><td style="text-align:left">さくら</td><td style="text-align:left">全期間 27.4% → 直近3ヶ月 22.3%</td><td style="text-align:left">全期間 ¥138,432 → 直近3ヶ月 ¥115,282</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:left">全期間 23.4% → 直近3ヶ月 24.0%</td><td style="text-align:left">全期間 ¥129,167 → 直近3ヶ月 ¥133,660</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:left">全期間 21.4% → 直近3ヶ月 20.0%</td><td style="text-align:left">全期間 ¥114,226 → 直近3ヶ月 ¥107,291</td></tr>
+</tbody></table>
+<p>そのうえで、資産帯どうしの相対関係（低資産ほど安い）は明細から取り、水準は統合シートの実測に合わせる係数を全体に掛けている。</p>
+<table><thead><tr><th style="text-align:left">媒体</th><th style="text-align:right">シートの成約率(05〜07)</th><th style="text-align:right">モデル(グロス)</th><th style="text-align:right">実測(グロス)</th><th style="text-align:right">倍率</th><th style="text-align:right">採用した補正</th></tr></thead><tbody>
+<tr><td style="text-align:left">さくら</td><td style="text-align:right">13.5%</td><td style="text-align:right">¥4,522</td><td style="text-align:right">¥3,349</td><td style="text-align:right">1.35倍</td><td style="text-align:right">×0.74</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:right">13.7%</td><td style="text-align:right">¥6,312</td><td style="text-align:right">¥3,972</td><td style="text-align:right">1.59倍</td><td style="text-align:right">×0.63</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:right">16.5%</td><td style="text-align:right">¥6,113</td><td style="text-align:right">¥4,816</td><td style="text-align:right">1.27倍</td><td style="text-align:right">×0.79</td></tr>
+</tbody></table>
+<p>参考：期間ごとの実測リスト単価（統合シートの売上÷リスト）。2026-07は成約がまだ反映途中なので、05〜07で見た水準は下限寄りになる。</p>
+<table><thead><tr><th style="text-align:left">媒体</th><th style="text-align:left">期間</th><th style="text-align:right">リスト</th><th style="text-align:right">商談</th><th style="text-align:right">成約率</th><th style="text-align:right">グロス</th><th style="text-align:right">ネット</th></tr></thead><tbody>
+<tr><td style="text-align:left">さくら</td><td style="text-align:left">2026-05のみ</td><td style="text-align:right">1,180</td><td style="text-align:right">38</td><td style="text-align:right">18.4%</td><td style="text-align:right">¥3,879</td><td style="text-align:right">¥3,739</td></tr>
+<tr><td style="text-align:left">さくら</td><td style="text-align:left">05+06</td><td style="text-align:right">4,015</td><td style="text-align:right">140</td><td style="text-align:right">16.4%</td><td style="text-align:right">¥3,860</td><td style="text-align:right">¥3,173</td></tr>
+<tr><td style="text-align:left">さくら</td><td style="text-align:left">05〜07（採用）</td><td style="text-align:right">5,047</td><td style="text-align:right">185</td><td style="text-align:right">13.5%</td><td style="text-align:right">¥3,349</td><td style="text-align:right">¥2,802</td></tr>
+<tr><td style="text-align:left">さくら</td><td style="text-align:left">2026-07のみ</td><td style="text-align:right">1,032</td><td style="text-align:right">45</td><td style="text-align:right">4.4%</td><td style="text-align:right">¥1,360</td><td style="text-align:right">¥1,360</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:left">2026-05のみ</td><td style="text-align:right">639</td><td style="text-align:right">39</td><td style="text-align:right">12.8%</td><td style="text-align:right">¥6,166</td><td style="text-align:right">¥4,950</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:left">05+06</td><td style="text-align:right">2,611</td><td style="text-align:right">159</td><td style="text-align:right">15.7%</td><td style="text-align:right">¥5,916</td><td style="text-align:right">¥5,003</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:left">05〜07（採用）</td><td style="text-align:right">5,312</td><td style="text-align:right">271</td><td style="text-align:right">13.7%</td><td style="text-align:right">¥3,972</td><td style="text-align:right">¥3,339</td></tr>
+<tr><td style="text-align:left">すず</td><td style="text-align:left">2026-07のみ</td><td style="text-align:right">2,701</td><td style="text-align:right">112</td><td style="text-align:right">10.7%</td><td style="text-align:right">¥2,093</td><td style="text-align:right">¥1,731</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:left">2026-05のみ</td><td style="text-align:right">9,004</td><td style="text-align:right">500</td><td style="text-align:right">18.8%</td><td style="text-align:right">¥5,126</td><td style="text-align:right">¥4,205</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:left">05+06</td><td style="text-align:right">12,074</td><td style="text-align:right">719</td><td style="text-align:right">17.2%</td><td style="text-align:right">¥5,180</td><td style="text-align:right">¥4,160</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:left">05〜07（採用）</td><td style="text-align:right">13,707</td><td style="text-align:right">798</td><td style="text-align:right">16.5%</td><td style="text-align:right">¥4,816</td><td style="text-align:right">¥3,845</td></tr>
+<tr><td style="text-align:left">じゅん</td><td style="text-align:left">2026-07のみ</td><td style="text-align:right">1,633</td><td style="text-align:right">79</td><td style="text-align:right">10.1%</td><td style="text-align:right">¥2,128</td><td style="text-align:right">¥1,517</td></tr>
+</tbody></table>
+<h2>9. この分析で確定していないこと</h2>
+<ul><li>成約の反映遅れ：2026-07流入は成約率が さくら2.9%／すず11.2%／じゅん9.8% と成熟前。05〜07を通しで見る指定なのでこれを含めているが、そのぶんリスト単価と許容CPAは実勢より低め（保守側）に出る。05+06だけで見た場合の水準は8章の表を参照</li><li>商談単価は資産帯内で一定と仮定している。資産なし比率が高い経路は年代・性別も一緒に動くため、資産以外の交絡（ブロード配信で若年・高齢を拾う等）は分離できていない</li><li>着座率の低下は経路レベルの相関（r=-0.37, n=41）で、個人単位の着座データは無い。属人の営業キャパ・予算ランプのリードタイムは交絡として残る</li><li>資産なし1件の価値の信頼区間は広く、さくらの「なし70% vs あり」は区間が重なるため、さくらに限れば差が無い可能性も残る</li><li>れお（2026-07・リスト278件・商談9件）は母数不足のため媒体別集計から除外している</li><li>リスト単価の水準は「2026-05〜07流入の成約がこれ以上伸びない」前提。実際には成約はまだ増えるので、実測アンカーは下限寄り。07を除いた05+06だけで見ると さくら +15% / すず +49% / じゅん +8% 高い。つまりリスト単価の絶対値にはこのぶんの上振れ余地がある。保守側で置いているのは、過大なリスト単価で予算を上げる方が損失が大きいため</li><li>資産帯別の商談単価は直近3ヶ月 n=さくら 287件 / すず 288件 / じゅん 635件 で算出。さくら・すずは資産帯あたり20〜50件なので、帯ごとの単価には相応のブレがある</li></ul>
+<hr>
+<p>作成日 2026-07-29 ／ 集計元：gh-sns-marketing 統合シート、バズ商談データ（kintone）、報酬率早見表</p>
+<footer>社内共有用。数値は 2026-07-29 時点の gh-sns-marketing 統合シートおよび kintone 商談明細より機械集計。</footer>
+</main></body></html>
